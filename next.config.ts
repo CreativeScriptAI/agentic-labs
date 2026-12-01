@@ -55,9 +55,9 @@ const nextConfig: NextConfig = {
   // Security and performance headers
   async headers() {
     const headers = [
-      // Internal HNB hub graph is embedded in Notion: allow Notion to frame it, nothing else.
+      // Internal HNB hub graph + SOP maps are embedded in Notion: allow Notion to frame it, nothing else.
       {
-        source: "/hnb-hubs-3befbb9d0788/(.*)",
+        source: "/(hnb-hubs-3befbb9d0788|sop-7c5b37fb467c)/(.*)",
         headers: [
           {
             key: "Content-Security-Policy",
@@ -67,7 +67,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/((?!hnb-hubs-3befbb9d0788).*)",
+        source: "/((?!hnb-hubs-3befbb9d0788|sop-7c5b37fb467c).*)",
         headers: [
           {
             key: "X-Frame-Options",
